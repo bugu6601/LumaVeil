@@ -82,6 +82,33 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\LumaVeil-1.21.1-Windows-x64-Full.
 
 将结果与校验表对应文件的 64 位十六进制值逐字比较，大小写不影响结果。若有差异，不要运行。校验表不包含它自身。
 
+## 一次下载全部附件
+
+日常使用下载一个运行包即可。如果要把整个 1.21.1 版本带到另一台电脑，可在一个新的空文件夹中打开 Windows PowerShell，复制并执行下面的命令。它从本项目的 GitHub 发布页获取校验表和 12 个文件，共约 5.49 GB，逐个核对 SHA-256。命令只下载文件，完成后可自行选择需要运行的程序。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$base = 'https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1'
+$dest = Join-Path (Get-Location) 'LumaVeil-1.21.1'
+if (Test-Path -LiteralPath $dest) { throw '请在空目录中执行，以免覆盖已有文件。' }
+New-Item -ItemType Directory -Path $dest | Out-Null
+$list = Join-Path $dest 'SHA256SUMS.txt'
+Invoke-WebRequest -UseBasicParsing -Uri "$base/SHA256SUMS.txt" -OutFile $list
+if ((Get-FileHash -LiteralPath $list -Algorithm SHA256).Hash -ne '1616942ef89ca725b61260b556151d559998e82be19ed659e335073d9b442f5a') {
+    throw '校验表与本版不一致，已停止。'
+}
+foreach ($line in Get-Content -LiteralPath $list) {
+    if ($line -notmatch '^([0-9a-f]{64})  ([A-Za-z0-9][A-Za-z0-9.-]+)$') { throw '校验表格式异常。' }
+    $sha = $Matches[1]
+    $name = $Matches[2]
+    $path = Join-Path $dest $name
+    Write-Host "下载 $name"
+    Invoke-WebRequest -UseBasicParsing -Uri "$base/$name" -OutFile $path
+    if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $sha) { throw "校验失败，请重新下载 $name" }
+}
+Write-Host "全部文件已下载并校验，保存位置为 $dest"
+```
+
 ## 许可与反馈
 
 项目原创代码采用 [GNU GPL 3.0](https://github.com/bugu6601/LumaVeil/blob/v1.21.1/LICENSE)。第三方组件、模型、词库与图像材料分别保留原有权利和许可。详见[第三方说明](https://github.com/bugu6601/LumaVeil/blob/v1.21.1/THIRD_PARTY.md)、程序内许可目录与[发布材料和许可](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Release-Kit.zip)。分发单文件版时请同时保留适用的许可与声明。

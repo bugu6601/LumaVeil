@@ -18,6 +18,8 @@ Windows 10 2004 及以上版本或 Windows 11，x64。三种程序任选一种�
 
 ## 其他下载
 
+想一次带走全部程序、资源、开发包和发布材料，可用[批量下载与校验命令](docs/DOWNLOADS.md#一次下载全部附件)获取全部 13 个附件。
+
 | 想做什么 | 下载与操作 |
 | --- | --- |
 | 翻译没有字幕的英语视频 | [英语语音包](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-English-Speech.zip)。完整版已附带。在「视频字幕 → 系统声音」导入原 ZIP，再开启英语语音识别。 |
