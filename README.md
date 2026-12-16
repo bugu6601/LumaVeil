@@ -4,15 +4,29 @@
 
 Windows 可视化翻译工具，在本地识别屏幕文字和视频字幕，支持原位覆盖、旁译和画中画。
 
-**[下载 Windows 完整版 ZIP · v1.21.1 · x64 · 约 1.31 GB](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Windows-x64-Full.zip)**　[发布说明与校验文件](https://github.com/bugu6601/LumaVeil/releases/tag/v1.21.1)
+**[下载完整版 ZIP · 1.31 GB](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Windows-x64-Full.zip)**　·　**[直接运行 EXE · 1.25 GB](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Windows-x64.exe)**　·　[英译中精简版 · 769 MB](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Windows-x64-English-Chinese.zip)
 
-右键选择「全部解压」，打开 `译幕 AB版`，双击 **`启动译幕.exe`**。保留旁边的 `程序` 文件夹。完整版含 23 种语言资源、识别和翻译模型，无需安装 Python。GitHub 的绿色「Code → Download ZIP」下载的是源码。
+Windows 10 2004 及以上版本或 Windows 11，x64。三种程序任选一种，无需另装 Python。**第一次使用建议选完整版**，右键「全部解压」，打开 `译幕 AB版`，双击 **`启动译幕.exe`**。保留旁边的 `程序` 文件夹。
+
+[下载与使用指南](docs/DOWNLOADS.md) · [v1.21.1 全部附件](https://github.com/bugu6601/LumaVeil/releases/tag/v1.21.1) · [SHA-256 校验表](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/SHA256SUMS.txt)。本版 EXE 未签名，建议先核对校验值。绿色「Code → Download ZIP」供开发者下载源码。
 
 在网页上读一段外语、看视频字幕，或查看游戏里的文字时，可以选中整屏，也可以只框出关心的区域。译文显示在透明浮层上，鼠标可以穿透浮层操作原来的窗口。
 
 [使用手册](docs/USAGE.md) · [构建指南](docs/BUILD.md) · [工作原理](docs/ARCHITECTURE.md) · [数据与隐私](docs/PRIVACY.md) · [更新记录](CHANGELOG.md)
 
 ![译幕浅色界面，晶透玻璃关闭](docs/media/light.png)
+
+## 其他下载
+
+| 想做什么 | 下载与操作 |
+| --- | --- |
+| 翻译没有字幕的英语视频 | [英语语音包](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-English-Speech.zip)。完整版已附带。在「视频字幕 → 系统声音」导入原 ZIP，再开启英语语音识别。 |
+| 为精简版增加语种 | [可选语言资源](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Language-Resources.zip)。暂停翻译，在「词库管理 → 语言资源」选择「恢复全部」。 |
+| 恢复已删除的词库 | [23 种语言词库](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Lexicons-23.zip)。选中对应词库的「恢复」。 |
+| 试用晶透玻璃 | [动态玻璃背景和演示](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Glass-GIFs.zip)。在「设置 → 界面外观」开启玻璃后选择本地 GIF。 |
+| 换电脑继续开发 | [离线开发交接包](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Offline-Dev.zip)。完整解压后先读接手说明，依次执行 05 校验、01 初始化、02 运行源码。 |
+| 让代码助手阅读项目 | [AI 源码阅读包](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-AI-Source.zip)。含源码和说明。完整运行和测试请用开发交接包。 |
+| 查阅发布资料 | [GitHub 源码归档](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-GitHub-Source.zip) · [发布材料和许可](https://github.com/bugu6601/LumaVeil/releases/download/v1.21.1/LumaVeil-1.21.1-Release-Kit.zip) · [版本记录](CHANGELOG.md) |
 
 ## 功能
 
@@ -37,7 +51,7 @@ Windows 可视化翻译工具，在本地识别屏幕文字和视频字幕，支
 
 第一次打开时等待自检完成，选择原文、目标语言和显示器，再点击「开始翻译」。可先用「测试场景」确认译文显示。播放器只占屏幕一部分时，可以先框选播放器，再到「视频字幕」中选择画面文字、字幕文件或系统声音。
 
-若要听译英语对白，把原文设为英语，打开「视频字幕 → 系统声音 → 导入离线包」，选择完整版内的 `译幕-AB-英语语音包.zip`，再开启英语语音识别。语音包本身不用解压，翻译画面文字和字幕文件时也不用导入。
+若要听译英语对白，把原文设为英语，打开「视频字幕 → 系统声音 → 导入离线包」，选择完整版内的 `译幕-AB-英语语音包.zip` 或独立下载的语音包，再开启英语语音识别。语音包本身不用解压，翻译画面文字和字幕文件时也不用导入。
 
 ### 从源码运行
 
