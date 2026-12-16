@@ -1,0 +1,46 @@
+name: 报告问题
+description: 漏译、误译、滚动错位、性能、界面或启动异常
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用虚构文本或内置测试场景复现。无需上传桌面截图、完整自检报告、日志、个人词库或设备编号。
+        如涉及隐私泄露、文件安全或漏洞，请先查看仓库的 SECURITY.md，避免公开披露细节。
+  - type: input
+    id: version
+    attributes:
+      label: 译幕版本与运行方式
+      placeholder: "例如 X 版 1.19.0，完整便携 ZIP / 单文件 EXE / 源码提交号"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: 运行环境
+      description: 请填写 Windows 版本。显示相关问题可附分辨率、缩放比例和屏幕数量。
+      placeholder: "例如 Windows 11 x64，2560 × 1440，150%，外接一台显示器"
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 从打开程序开始，写出操作顺序和出现频率。
+      placeholder: |
+        1. 选择英语到简体中文，使用原位覆盖。
+        2. 打开内置测试场景并开始翻译。
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期与实际结果
+      description: 误译请提供可公开的原文、实际译文和建议译文。启动失败请摘录脱敏后的错误信息。
+    validations:
+      required: true
+  - type: textarea
+    id: tuning
+    attributes:
+      label: 性能或硬件问题的补充信息
+      description: 可填写识别设备、翻译设备、CPU 线程、分组与检测间隔。注明哪些手动指定，哪些仍由程序自动选择。
+      placeholder: "例如识别指定独显、翻译自动、线程 4、分组自动。在同一场景下，换用全自动后……"

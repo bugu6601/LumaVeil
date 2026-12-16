@@ -1,0 +1,36 @@
+name: Windows 离屏测试
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offscreen:
+    name: Windows x64 / Python 3.13
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: '1'
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: 准备 Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: 安装校验过的测试依赖
+        run: |
+          python -I -m pip --isolated install --disable-pip-version-check --only-binary=:all: --require-hashes -r .github/windows-ci.lock
+      - name: 运行合成画面、硬件选择和界面测试
+        run: |
+          python -B -X utf8 -m pytest -q -rs --tb=short '@.github/windows-tests.args'

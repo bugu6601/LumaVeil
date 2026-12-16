@@ -1,0 +1,27 @@
+name: 功能建议
+description: 描述日常翻译中希望改善的体验
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: 请使用可以公开分享的示例，先搜索是否已有类似建议。
+  - type: textarea
+    id: situation
+    attributes:
+      label: 使用场景
+      description: 你在翻译哪类内容？目前哪一步最费力？
+      placeholder: "例如双屏阅读文档时，我需要反复调整识别范围。"
+    validations:
+      required: true
+  - type: textarea
+    id: desired
+    attributes:
+      label: 期望行为
+      description: 请用一个例子说明你希望怎样操作，以及怎样判断功能已经满足需要。
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 需要考虑的限制
+      description: 可说明硬件条件、语言、离线环境、响应速度、画面遮挡或兼容性需求。
